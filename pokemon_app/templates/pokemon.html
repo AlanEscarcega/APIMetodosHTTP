@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buscar Pokémon</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Buscar Pokémon</h1>
+
+    <form method="get" class="form">
+        <input type="text" name="nombre" placeholder="Ej: pikachu">
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if status_code %}
+        <p class="code"><strong>Código HTTP:</strong> {{ status_code }}</p>
+    {% endif %}
+
+    {% if mensaje %}
+        <p class="mensaje">{{ mensaje }}</p>
+    {% endif %}
+
+    {% if data %}
+        <div class="card">
+            <h2>{{ data.name }}</h2>
+
+            <img src="{{ data.sprites.front_default }}" alt="pokemon">
+
+            <p><strong>Tipo(s):</strong>
+                {% for tipo in data.types %}
+                    {{ tipo.type.name }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </p>
+
+            <p><strong>Habilidad:</strong> {{ data.abilities.0.ability.name }}</p>
+        </div>
+    {% endif %}
+
+    <div class="analisis">
+        <h2>Análisis del manejo de errores en aplicaciones web</h2>
+
+    <p>
+        -El manejo de errores en aplicaciones web es importante porque permite que el usuario entienda qué está pasando 
+        cuando algo no funciona como se espera. Si no se controlan los errores, la aplicación puede mostrar fallos poco claros 
+        o simplemente dejar de responder, lo cual genera confusión y una mala experiencia.
+    </p>
+
+    <p>
+        -Cuando no se manejan adecuadamente, pueden surgir varios problemas, como resultados incorrectos, interrupciones en el sistema 
+        o incluso riesgos de seguridad. Además, el usuario no tiene forma de saber si el problema viene de su solicitud o del servidor, 
+        lo que hace más difícil usar la aplicación correctamente.
+    </p>
+
+    <p>
+        -Los códigos de respuesta HTTP ayudan a identificar el estado de cada petición. Por ejemplo, un código 200 indica que todo salió bien, 
+        mientras que un 404 significa que el recurso no fue encontrado. También existen errores como el 500, que indican fallos internos del servidor, 
+        y otros como 401 o 403 que están relacionados con permisos o acceso restringido.
+    </p>
+
+    <p>
+        -Se pueden diferenciar distintos tipos de errores. Por un lado están los errores del cliente, como el 404, donde el problema está en la solicitud 
+        que se hizo. Por otro lado están los errores del servidor, como el 500, donde el problema ocurre internamente. Esta diferencia es útil para entender 
+        cómo actuar en cada situación.
+    </p>
+
+    <p>
+        -Al implementar este manejo en Django, se puede ver que no solo se trata de obtener datos de una API, sino de saber cómo responder cuando 
+        algo falla. Mostrar mensajes claros y manejar los códigos de respuesta hace que la aplicación sea más estable y más fácil de entender para el usuario.
+    </p>
+
+</body>
+</html>
